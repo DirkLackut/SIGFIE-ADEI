@@ -66,7 +66,10 @@ describe("reglas generales", () => {
     const r = await db.query<{ t: string }>(
       `select c.relname t from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'r'
          and not exists (select 1 from pg_policy p where p.polrelid = c.oid) order by 1`);
-    expect(r.rows.map((x) => x.t)).toEqual(["correlativo"]);
+    // Las tres de la 015 tampoco llevan políticas: nadie las toca por la API, solo
+    // las funciones del ingreso, que corren como su dueño (spec 004, D38, D42).
+    expect(r.rows.map((x) => x.t)).toEqual(
+      ["bloqueo_ingreso", "correlativo", "intento_ingreso", "restablecimiento"]);
   });
 
   test("seguridad · un visitante sin sesión no puede ejecutar ninguna función del sistema", async () => {
@@ -89,7 +92,9 @@ describe("reglas generales", () => {
       "hoy_managua", "inscribir", "mi_estado_acceso", "mi_organizacion", "mi_profesor_id", "mis_grupos",
       "normalizar", "panel_actas", "quitar_condicionado", "registrar_estudiante", "registrar_evento",
       "registrar_factura", "reporte_sucursales", "respaldo", "tiene_rol", "vincular_tutor",
-    ]);
+      // 015: las tres que la Asistente y la Dirección usan desde Cuentas (CE-4, CE-8, CE-29).
+      "cuentas_bloqueadas", "levantar_bloqueo", "marcar_contrasena_temporal",
+    ].sort());
   });
 
   test("seguridad · las auxiliares de las operaciones no están en el esquema publicado", async () => {
@@ -101,7 +106,10 @@ describe("reglas generales", () => {
       "exigir_acceso", "exigir_asistente", "exigir_motivo", "factura_json", "fecha_criterio",
       "hay_criterio_de_inscripcion", "hoja", "inscripciones_que_cumplen", "monto_atipico", "periodo", "posicion",
       "resultado", "resumen_acta", "revisar_criterios", "revisar_factura", "ruta", "tocar",
-    ]);
+      // 015 (spec 004): la política del bloqueo, la limpieza y la comprobación de rol.
+      "duracion_bloqueo", "enlaces_por_hora", "exigir_asistente_o_direccion", "intentos_permitidos",
+      "limpiar_acceso", "nombre_de_ingreso", "ventana_intentos", "vigencia_enlace",
+    ].sort());
     // Las de la 008 (sus operaciones corren con los permisos de quien llama) y, de
     // la 012, solo las que usan inscribir y la vista resultado_academico
     // (security_invoker). Las demás de la 012 solo las llaman funciones SECURITY DEFINER.
