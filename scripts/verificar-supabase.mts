@@ -36,7 +36,13 @@ const FUNCIONES_DE_USUARIO = [
   "mi_estado_acceso", "mi_organizacion", "mi_profesor_id", "mis_grupos", "normalizar", "panel_actas",
   "quitar_condicionado", "registrar_estudiante", "registrar_evento", "registrar_factura", "reporte_sucursales",
   "respaldo", "tiene_rol", "vincular_tutor",
+  // 015 (spec 004): las tres que la Asistente y la Dirección usan desde Cuentas.
+  "cuentas_bloqueadas", "levantar_bloqueo", "marcar_contrasena_temporal",
 ];
+// Tablas que a propósito no llevan políticas, porque nadie las toca por la API: solo
+// las funciones del sistema, que corren como su dueño. Las tres de la 015 cuentan el
+// bloqueo y los enlaces de restablecimiento (spec 004, D38 y D42).
+const TABLAS_SIN_POLITICAS = ["bloqueo_ingreso", "correlativo", "intento_ingreso", "restablecimiento"];
 // Las migraciones que deben estar aplicadas son las del repositorio: así esta lista
 // no se queda atrás cuando se agrega una nueva.
 const MIGRACIONES = readdirSync(new URL("../supabase/migrations/", import.meta.url))
@@ -129,7 +135,8 @@ try {
   const sinPoliticas = await lista(c, `select c.relname x from pg_class c join pg_namespace n on n.oid = c.relnamespace
     where n.nspname = 'public' and c.relkind in ('r', 'p')
       and not exists (select 1 from pg_policy p where p.polrelid = c.oid)`);
-  revisar(iguales(sinPoliticas, ["correlativo"]), "solo correlativo queda sin políticas (nadie la toca por la API)", sinPoliticas.join(", "));
+  revisar(iguales(sinPoliticas, TABLAS_SIN_POLITICAS),
+    "sin políticas quedan solo las tablas que nadie toca por la API", sinPoliticas.join(", "));
 
   const tablasAnon = await lista(c, `select c.relname x from pg_class c join pg_namespace n on n.oid = c.relnamespace
     where n.nspname = 'public' and c.relkind in ('r', 'p', 'v')

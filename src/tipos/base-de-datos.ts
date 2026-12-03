@@ -23,6 +23,7 @@ export type Database = {
           usuario_id: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           fecha_hora?: string
           id?: never
@@ -69,6 +70,7 @@ export type Database = {
           valor_anterior: Json | null
           valor_nuevo: Json | null
         }
+        ComputedFields: never
         Insert: {
           detalle?: string | null
           entidad: string
@@ -110,6 +112,7 @@ export type Database = {
           version: string
           vigente_desde: string
         }
+        ComputedFields: never
         Insert: {
           organizacion_id: string
           texto: string
@@ -132,6 +135,25 @@ export type Database = {
           },
         ]
       }
+      bloqueo_ingreso: {
+        Row: {
+          desde: string
+          hasta: string
+          nombre_usuario: string
+        }
+        ComputedFields: never
+        Insert: {
+          desde?: string
+          hasta: string
+          nombre_usuario: string
+        }
+        Update: {
+          desde?: string
+          hasta?: string
+          nombre_usuario?: string
+        }
+        Relationships: []
+      }
       calificacion: {
         Row: {
           aviso_inasistencia: string | null
@@ -143,6 +165,7 @@ export type Database = {
           organizacion_id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           aviso_inasistencia?: string | null
           aviso_inasistencia_en?: string | null
@@ -194,6 +217,7 @@ export type Database = {
           tipo: string
           ultimo: number
         }
+        ComputedFields: never
         Insert: {
           anio: number
           organizacion_id: string
@@ -237,9 +261,10 @@ export type Database = {
           telefono: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           apellidos: string
-          busqueda?: string | null
+          busqueda?: never
           cedula?: string | null
           codigo_adei: string
           contacto_emergencia?: string | null
@@ -259,7 +284,7 @@ export type Database = {
         }
         Update: {
           apellidos?: string
-          busqueda?: string | null
+          busqueda?: never
           cedula?: string | null
           codigo_adei?: string
           contacto_emergencia?: string | null
@@ -300,6 +325,7 @@ export type Database = {
           organizacion_id: string
           tutor_id: string
         }
+        ComputedFields: never
         Insert: {
           estudiante_id: string
           organizacion_id?: string
@@ -341,6 +367,7 @@ export type Database = {
           serie: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           creado_en?: string
           fecha_emision: string
@@ -397,6 +424,7 @@ export type Database = {
           factura_id: string
           organizacion_id: string
         }
+        ComputedFields: never
         Insert: {
           estudiante_id: string
           factura_id: string
@@ -438,6 +466,7 @@ export type Database = {
           profesor_id: string
           sucursal_id: string
         }
+        ComputedFields: never
         Insert: {
           codigo_grupo: string
           estado_acta?: string
@@ -511,6 +540,7 @@ export type Database = {
           modalidad_id: string
           organizacion_id: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           hora_fin: string
@@ -554,6 +584,7 @@ export type Database = {
           observaciones: string | null
           organizacion_id: string
         }
+        ComputedFields: never
         Insert: {
           estado_inscripcion?: string
           estudiante_id: string
@@ -596,6 +627,22 @@ export type Database = {
           },
         ]
       }
+      intento_ingreso: {
+        Row: {
+          momento: string
+          nombre_usuario: string
+        }
+        ComputedFields: never
+        Insert: {
+          momento?: string
+          nombre_usuario: string
+        }
+        Update: {
+          momento?: string
+          nombre_usuario?: string
+        }
+        Relationships: []
+      }
       modalidad: {
         Row: {
           activo: boolean
@@ -604,6 +651,7 @@ export type Database = {
           nombre: string
           organizacion_id: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           dias_de_clase: string
@@ -639,6 +687,7 @@ export type Database = {
           programa: string
           publico: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           codigo: string
@@ -676,6 +725,7 @@ export type Database = {
           id: string
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           codigo: string
           creado_en?: string
@@ -701,6 +751,7 @@ export type Database = {
           reprogramacion_autorizada: string | null
           valor: number | null
         }
+        ComputedFields: never
         Insert: {
           condicion: string
           id?: string
@@ -754,6 +805,7 @@ export type Database = {
           organizacion_id: string
           telefono: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           apellidos: string
@@ -794,6 +846,7 @@ export type Database = {
           provisional: boolean
           vigente_desde: string
         }
+        ComputedFields: never
         Insert: {
           condicionado_desde?: number | null
           creado_en?: string
@@ -830,6 +883,52 @@ export type Database = {
           },
         ]
       }
+      restablecimiento: {
+        Row: {
+          creado: string
+          id: string
+          organizacion_id: string
+          token_sha256: string
+          usado_en: string | null
+          usuario_id: string
+          vence: string
+        }
+        ComputedFields: never
+        Insert: {
+          creado?: string
+          id?: string
+          organizacion_id: string
+          token_sha256: string
+          usado_en?: string | null
+          usuario_id: string
+          vence: string
+        }
+        Update: {
+          creado?: string
+          id?: string
+          organizacion_id?: string
+          token_sha256?: string
+          usado_en?: string | null
+          usuario_id?: string
+          vence?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "restablecimiento_organizacion_id_fkey"
+            columns: ["organizacion_id"]
+            isOneToOne: false
+            referencedRelation: "organizacion"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "restablecimiento_organizacion_id_usuario_id_fkey"
+            columns: ["organizacion_id", "usuario_id"]
+            isOneToOne: false
+            referencedRelation: "usuario"
+            referencedColumns: ["organizacion_id", "id"]
+          },
+        ]
+      }
       sucursal: {
         Row: {
           direccion: string
@@ -839,6 +938,7 @@ export type Database = {
           organizacion_id: string
           telefono: string | null
         }
+        ComputedFields: never
         Insert: {
           direccion: string
           es_central?: boolean
@@ -873,6 +973,7 @@ export type Database = {
           organizacion_id: string
           telefono: string
         }
+        ComputedFields: never
         Insert: {
           cedula: string
           id?: string
@@ -910,6 +1011,7 @@ export type Database = {
           profesor_id: string | null
           ultimo_acceso: string | null
         }
+        ComputedFields: never
         Insert: {
           contrasena_temporal_emitida?: string | null
           correo?: string | null
@@ -957,6 +1059,7 @@ export type Database = {
           rol: Database["public"]["Enums"]["rol"]
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           organizacion_id: string
           rol: Database["public"]["Enums"]["rol"]
@@ -1023,6 +1126,7 @@ export type Database = {
           suma: number | null
           version: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "inscripcion_organizacion_id_estudiante_id_fkey"
@@ -1050,7 +1154,7 @@ export type Database = {
     }
     Functions: {
       abrir_grupo: { Args: { p_datos: Json }; Returns: Json }
-      acceso_habilitado: { Args: never; Returns: boolean }
+      acceso_habilitado: { Args: Record<PropertyKey, never>; Returns: boolean }
       aceptar_aviso: { Args: { p_version: string }; Returns: undefined }
       acta_del_grupo: { Args: { p_grupo: string }; Returns: Json }
       actualizar_estudiante: {
@@ -1101,6 +1205,10 @@ export type Database = {
         Args: { p_grupo: string; p_motivo: string; p_profesor: string }
         Returns: undefined
       }
+      canjear_restablecimiento: {
+        Args: { p_token_sha256: string }
+        Returns: Json
+      }
       condicionar: {
         Args: { p_inscripcion: string; p_justificacion: string }
         Returns: Json
@@ -1125,6 +1233,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      cuentas_bloqueadas: { Args: Record<PropertyKey, never>; Returns: Json }
       decidir_salida: {
         Args: {
           p_confirmar?: boolean
@@ -1144,6 +1253,7 @@ export type Database = {
         Args: { p_confirmar?: boolean; p_grupo: string }
         Returns: Json
       }
+      estado_bloqueo: { Args: { p_nombre: string }; Returns: Json }
       filtrar: {
         Args: {
           p_criterios: Json
@@ -1165,7 +1275,7 @@ export type Database = {
       guardar_regla: { Args: { p_datos: Json }; Returns: Json }
       historial_academico: { Args: { p_estudiante: string }; Returns: Json }
       hoja_matricula: { Args: { p_inscripcion: string }; Returns: Json }
-      hoy_managua: { Args: never; Returns: string }
+      hoy_managua: { Args: Record<PropertyKey, never>; Returns: string }
       inscribir: {
         Args: {
           p_confirmar?: boolean
@@ -1175,13 +1285,23 @@ export type Database = {
         }
         Returns: Json
       }
-      mi_estado_acceso: { Args: never; Returns: Json }
-      mi_organizacion: { Args: never; Returns: string }
-      mi_profesor_id: { Args: never; Returns: string }
-      mis_grupos: { Args: never; Returns: Json }
+      levantar_bloqueo: { Args: { p_usuario: string }; Returns: undefined }
+      limpiar_intentos: { Args: { p_nombre: string }; Returns: undefined }
+      marcar_contrasena_temporal: {
+        Args: { p_usuario: string }
+        Returns: undefined
+      }
+      mi_estado_acceso: { Args: Record<PropertyKey, never>; Returns: Json }
+      mi_organizacion: { Args: Record<PropertyKey, never>; Returns: string }
+      mi_profesor_id: { Args: Record<PropertyKey, never>; Returns: string }
+      mis_grupos: { Args: Record<PropertyKey, never>; Returns: Json }
       normalizar: { Args: { texto: string }; Returns: string }
       panel_actas: {
         Args: { p_desde?: string; p_hasta?: string }
+        Returns: Json
+      }
+      pedir_restablecimiento: {
+        Args: { p_nombre: string; p_token_sha256: string }
         Returns: Json
       }
       quitar_condicionado: {
@@ -1209,11 +1329,12 @@ export type Database = {
         Args: { p_detalle?: string; p_nombre_usuario: string }
         Returns: undefined
       }
+      registrar_intento_fallido: { Args: { p_nombre: string }; Returns: Json }
       reporte_sucursales: {
         Args: { p_desde?: string; p_hasta?: string; p_sucursal?: string }
         Returns: Json
       }
-      respaldo: { Args: never; Returns: Json }
+      respaldo: { Args: Record<PropertyKey, never>; Returns: Json }
       siguiente_correlativo: {
         Args: { p_anio: number; p_organizacion: string; p_tipo: string }
         Returns: number
